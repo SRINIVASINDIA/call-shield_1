@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Shield: is this call a scam?</title>
+<meta name="description" content="Paste or speak what a caller said. Get a plain-words verdict on whether it is a scam and what to do right now.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>On a scary call? Pause here.</h1>
+  <p class="lead">Tell us what the caller is saying. We will tell you if it looks like a scam.</p>
+  <label for="txt">What did the caller say?</label>
+  <textarea id="txt" rows="6" maxlength="2000" placeholder="Example: This is the CBI. You are under digital arrest. Do not tell anyone and send money to a safe account."></textarea>
+  <div class="row">
+    <button id="check" class="primary" type="button">Check this call</button>
+    <button id="mic" type="button">Speak instead</button>
+  </div>
+  <p id="hint" class="hint" hidden>Put the call on speaker, then tap Stop and check.</p>
+  <p class="hint">Try an example:
+    <button class="link" data-s="scam" type="button">scam call</button>,
+    <button class="link" data-s="genuine" type="button">delivery call</button>,
+    <button class="link" data-s="unsure" type="button">bank call</button>
+  </p>
+  <section id="out" aria-live="polite" hidden>
+    <div class="verdict"><span id="icon" aria-hidden="true"></span><div><strong id="vword"></strong><span id="vsub"></span></div></div>
+    <p id="note" class="hint"></p>
+    <h2>Why we think so</h2>
+    <ul id="flags"></ul>
+    <h2>Do this now</h2>
+    <ol id="steps"></ol>
+    <div class="actions">
+      <a class="btn" href="tel:1930">Call 1930, the cybercrime helpline</a>
+      <a class="btn" id="wa" target="_blank" rel="noopener">Alert my family on WhatsApp</a>
+      <button id="again" type="button">Read this aloud again</button>
+      <button id="reset" type="button">Check another call</button>
+    </div>
+  </section>
+  <footer>
+    <p>Numbers are hidden, then your text is checked by Google Gemini. We do not save anything. Call Shield cannot be 100% sure, so when in doubt, hang up and call the official number yourself.</p>
+    <p>Lost money? Call 1930 and report at cybercrime.gov.in.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
